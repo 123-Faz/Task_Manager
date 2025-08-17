@@ -1,0 +1,542 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.task-list-container {
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.task-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.task-input, .task-textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.task-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.add-btn, .edit-btn, .delete-btn, .save-btn, .cancel-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.edit-btn {
+  background-color: #2196F3;
+  color: white;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.save-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.cancel-btn {
+  background-color: #ff9800;
+  color: white;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.task-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.task-actions {
+  margin-top: 15px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+.task-card {
+  /* Existing styles */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-description {
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  color: #555;
+  line-height: 1.5;
+  white-space: pre-wrap; /* Preserves line breaks */
+}
+
+.task-description em {
+  color: #999;
+  font-style: italic;
+}
+
+/* Make sure textarea in edit mode matches display style */
+.task-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+/* Add these styles to your existing CSS */
+.task-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.image-preview {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.image-upload {
+  margin-bottom: 10px;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-image-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.task-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Task Card Container */
+.task-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.task-card.editing {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Display */
+.task-image-container {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.task-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.task-image:hover {
+  transform: scale(1.03);
+}
+
+.no-image-placeholder {
+  width: 100%;
+  height: 200px;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+}
+
+.placeholder-icon {
+  font-size: 2rem;
+  color: #ddd;
+}
+
+/* Form Styles */
+.edit-form {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+}
+
+.task-input, .task-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.task-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Image Upload */
+.image-upload-container {
+  margin-top: 10px;
+}
+
+.file-upload-label {
+  display: inline-block;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.upload-button:hover {
+  background-color: #e0e0e0;
+}
+
+.image-upload-input {
+  display: none;
+}
+
+.image-preview-container {
+  margin-top: 10px;
+  position: relative;
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border: 1px dashed #ddd;
+  border-radius: 4px;
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(255, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-group input {
+  margin-right: 8px;
+}
+
+.checkbox-label {
+  user-select: none;
+}
+
+/* Task Content */
+.task-content {
+  padding: 15px;
+}
+
+.task-title {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.task-description {
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.no-description {
+  color: #999;
+}
+
+.task-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.task-status.completed {
+  background-color: #e6f7ee;
+  color: #00a854;
+}
+
+.task-status.pending {
+  background-color: #fff7e6;
+  color: #fa8c16;
+}
+
+/* Action Buttons */
+.task-actions {
+  display: flex;
+  border-top: 1px solid #eee;
+  padding: 10px 15px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn svg {
+  margin-right: 5px;
+}
+
+.edit-btn {
+  background-color: #1890ff;
+  color: white;
+  margin-right: 10px;
+}
+
+.edit-btn:hover {
+  background-color: #40a9ff;
+}
+
+.delete-btn {
+  background-color: #ff4d4f;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #ff7875;
+}
+
+.save-btn {
+  background-color: #52c41a;
+  color: white;
+  margin-right: 10px;
+}
+
+.save-btn:hover {
+  background-color: #73d13d;
+}
+
+.cancel-btn {
+  background-color: #f5222d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #ff4d4f;
+}
+/* Task Card Container */
+.task-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Image Container */
+.task-image-container {
+  width: 100%;
+  height: 180px;
+  background-color: #f5f5f5;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.task-image:hover {
+  transform: scale(1.03);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ddd;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+/* Content Area */
+.task-content {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.task-title {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.task-description {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.task-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.task-status.completed {
+  background-color: #e6f7ee;
+  color: #00a854;
+}
+
+.task-status.pending {
+  background-color: #fff7e6;
+  color: #fa8c16;
+}
+
+/* Action Buttons */
+.task-actions {
+  display: flex;
+  border-top: 1px solid #eee;
+  padding: 10px;
+}
+
+.edit-btn, .delete-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.edit-btn {
+  background-color: #1890ff;
+  color: white;
+  margin-right: 8px;
+}
+
+.delete-btn {
+  background-color: #ff4d4f;
+  color: white;
+}
